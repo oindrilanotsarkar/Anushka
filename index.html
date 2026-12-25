@@ -7,9 +7,16 @@
     <meta name="description" content="An interactive winter tree made of moving type.">
     <title>A Christmas Tree in Text</title>
   </head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Sacramento&display=swap" rel="stylesheet">
   <body>
     <video id="hand-video" aria-hidden="true" muted playsinline></video>
     <canvas id="tree" aria-keyshortcuts="P" aria-label="Animated Christmas tree made of text. Drag the branches to shake the tree when no tool is selected. Click the star or press P to switch the lights. Choose a decoration tool to add tinsel or baubles. Drag baubles outside the tree to remove them."></canvas>
+    <div id="greeting">
+      <div id="greeting-title">Merry Christmas!</div>
+      <div id="greeting-message">Grateful that you're home for festives and every ordinary day. Luvu 85,000</div>
+    </div>
     <div id="controls" role="group" aria-label="Tree controls" inert>
       <div id="tools" role="group" aria-label="Decoration tools">
         <button type="button" class="tool" id="tinsel-tool" aria-label="Tinsel tool" aria-keyshortcuts="T" aria-pressed="false" title="Tinsel (T)"><span aria-hidden="true">∿</span></button>
@@ -24,8 +31,16 @@
         <button type="button" class="swatch" aria-label="Tinsel accent 3" aria-keyshortcuts="3" aria-pressed="false" title="Tinsel accent 3 (3)"></button>
         <button type="button" id="replay" aria-label="Replay opening animation" aria-keyshortcuts="R" title="Replay (R)">↻</button>
       </div>
+      <div id="music-controls" role="group" aria-label="Music controls">
+        <button type="button" id="music-toggle" aria-label="Play music" title="Play music">
+          ▶
+        </button>
+      </div>
+      
+      <audio id="background-music" loop preload="none">
+        <source src="/music/christmas-1.mp3" type="audio/mpeg">
+      </audio>
     </div>
-    <a class="instagram" href="https://www.instagram.com/thedesignely/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <aside id="hand-panel" aria-label="Hand tracking" hidden>
       <div class="hand-caption">
         <span id="hand-status" role="status"></span>

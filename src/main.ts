@@ -49,7 +49,6 @@ type Gesture = {
   moved: boolean;
   accent: Accent;
 } | { id: number; kind: 'shake'; start: number };
-
 const strands: Tinsel[] = [];
 const baubles: Bauble[] = [];
 const detached: ShedGlyph[] = [];
@@ -122,6 +121,7 @@ function replay() {
 }
 
 const controls = new ThemeControls(applyTheme, replay);
+
 document.querySelector<HTMLButtonElement>('#shake-tool')!.addEventListener('click', () => {
   finishGesture(true);
   controls.selectTool('shake');
@@ -147,7 +147,7 @@ function resize() {
   const recording = document.documentElement.classList.contains('recording');
   const vertical = recording && clientWidth / clientHeight <= .75;
   const headroom = vertical ? Math.min(clientWidth * .38, clientHeight * .205, 188) * 4 / 3 + 53 : 0;
-  const reserved = recording ? 20 : compact ? 67 : 91;
+  const reserved = recording ? 20 : compact ? 110 : 180;
   const scale = Math.min((clientWidth - 10) / 770, (clientHeight - reserved - headroom) / 756);
   const pad = headroom + (clientHeight - reserved - headroom - 756 * scale) * .46;
   scene = {
@@ -736,11 +736,18 @@ function withinStar(point: Point) {
   }
   return inside;
 }
-
 const star: Array<Point & { glyph: string }> = [];
+const starLetters = ['M', 'E', 'E', 'T', 'A'];
+
 for (let y = 25; y <= 111; y += 6.2) {
   for (let x = 409; x <= 491; x += 6.8) {
-    if (withinStar({ x, y })) star.push({ x, y, glyph: noise(x, y) > .28 ? '*' : '+' });
+    if (withinStar({ x, y })) {
+      star.push({
+        x,
+        y,
+        glyph: starLetters[star.length % starLetters.length],
+      });
+    }
   }
 }
 for (let ray = 0; ray < 8; ray++) {
@@ -760,7 +767,7 @@ function drawStar(age: number, time: number, now: number, colour: string, spark:
   ctx.fillStyle = flash > .16 ? spark : colour;
   ctx.shadowColor = colour;
   ctx.shadowBlur = (flash * 18 + level * 4) * scene.scale * scene.pixelRatio;
-  ctx.font = 'bold 11px "Courier New", monospace';
+  ctx.font = 'bold 8px "Courier New", monospace';
   star.forEach(({ x, y, glyph }, index) => {
     const seed = noise(index, 14);
     const enterAt = 1.94 + seed * .39;
