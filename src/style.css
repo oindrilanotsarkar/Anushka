@@ -303,7 +303,7 @@ body::before {
   left: 50%;
   bottom: 105px;
   transform: translateX(-50%);
-  width: min(90%, 600px);
+  width: min(90%, 1000px);
   text-align: center;
   z-index: 5;
   pointer-events: none;
