@@ -40,6 +40,28 @@
       <audio id="background-music" loop preload="none">
         <source src="/music/christmas-1.mp3" type="audio/mpeg">
       </audio>
+      <script>
+        const music = document.getElementById('background-music');
+        const musicButton = document.getElementById('music-toggle');
+      
+        musicButton.addEventListener('click', async () => {
+          if (music.paused) {
+            try {
+              await music.play();
+              musicButton.textContent = 'Ⅱ';
+              musicButton.setAttribute('aria-label', 'Pause music');
+              musicButton.title = 'Pause music';
+            } catch (error) {
+              console.error('Music could not play:', error);
+            }
+          } else {
+            music.pause();
+            musicButton.textContent = '▶';
+            musicButton.setAttribute('aria-label', 'Play music');
+            musicButton.title = 'Play music';
+          }
+        });
+      </script>
     </div>
     <aside id="hand-panel" aria-label="Hand tracking" hidden>
       <div class="hand-caption">
